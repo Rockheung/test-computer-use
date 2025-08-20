@@ -1,0 +1,27 @@
+{
+  "name": "Login to Dashboard",
+  "description": "Login to the website and verify dashboard access",
+  "url": "https://imtest.imweb.me/",
+  "actions": [
+    {
+      "type": "login",
+      "data": {
+        "email": "rockheung2@gmail.com",
+        "password": "!1q2w3e4rR"
+      }
+    },
+    {
+      "type": "verify",
+      "data": {
+        "condition": "Dashboard or profile page is visible"
+      }
+    }
+  ],
+  "successCriteria": {
+    "type": "text",
+    "value": ["dashboard", "profile", "마이페이지", "환영합니다"],
+    "description": "Successfully logged in and dashboard is accessible"
+  },
+  "maxSteps": 30,
+  "timeout": 60000
+}

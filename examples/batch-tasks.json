@@ -1,0 +1,75 @@
+{
+  "name": "E2E Test Suite",
+  "description": "Complete end-to-end testing suite",
+  "tasks": [
+    {
+      "name": "Homepage Load Test",
+      "description": "Verify homepage loads correctly",
+      "url": "https://imtest.imweb.me/",
+      "actions": [
+        {
+          "type": "verify",
+          "data": {
+            "condition": "Homepage with logo and navigation menu is visible"
+          }
+        }
+      ],
+      "successCriteria": {
+        "type": "text",
+        "value": ["Brooklyn", "Slate"],
+        "description": "Homepage loaded successfully"
+      },
+      "maxSteps": 10
+    },
+    {
+      "name": "Search Functionality",
+      "description": "Test search feature",
+      "url": "https://imtest.imweb.me/",
+      "actions": [
+        {
+          "type": "search",
+          "data": {
+            "query": "product"
+          }
+        },
+        {
+          "type": "verify",
+          "data": {
+            "condition": "Search results are displayed"
+          }
+        }
+      ],
+      "successCriteria": {
+        "type": "text",
+        "value": ["search", "results", "found", "검색"],
+        "description": "Search completed successfully"
+      },
+      "maxSteps": 20
+    },
+    {
+      "name": "Navigation Test",
+      "description": "Test main navigation links",
+      "url": "https://imtest.imweb.me/",
+      "actions": [
+        {
+          "type": "navigate",
+          "data": {
+            "target": "About or Company page"
+          }
+        },
+        {
+          "type": "verify",
+          "data": {
+            "condition": "About/Company page content is visible"
+          }
+        }
+      ],
+      "successCriteria": {
+        "type": "text",
+        "value": ["about", "company", "회사", "소개"],
+        "description": "Navigation successful"
+      },
+      "maxSteps": 15
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "demo-computer-use",
+  "version": "1.0.0",
+  "description": "Web UI Testing Automation using Claude Computer Use API",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "echo \"No tests yet\"",
+    "cli": "npm run build && node dist/cli.js",
+    "test:login": "npm run cli test login",
+    "test:batch": "npm run cli batch examples/batch-tasks.json",
+    "server": "npm run build && node dist/server.js"
+  },
+  "bin": {
+    "web-automation": "./dist/cli.js"
+  },
+  "keywords": [
+    "claude",
+    "computer-use",
+    "ui-testing",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.38.0",
+    "commander": "^14.0.0",
+    "dotenv": "^16.4.7",
+    "puppeteer": "^24.2.0",
+    "sharp": "^0.33.5",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4"
+  }
+}
